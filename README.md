@@ -1,6 +1,138 @@
 # AI
 
+$content = Get-Content F:\babe_babe\frontend\src\styles.css -Raw
 
+$replacement = @"
+.center-core {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  position: relative;
+  perspective: 1000px;
+  overflow: hidden;
+}
+.hologram-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transform-style: preserve-3d;
+}
+.globe-overlay {
+  transition: opacity 0.5s;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.globe-orb {
+  width: min(40vh, 250px);
+  height: min(40vh, 250px);
+  border-radius: 50%;
+  border: 2px dashed rgba(0, 212, 255, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 60px rgba(0, 212, 255, 0.3), 0 0 60px rgba(0, 212, 255, 0.3);
+  animation: spinOrb 20s linear infinite, popupOrb 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  position: absolute;
+}
+.globe-orb::before {
+  content: '';
+  position: absolute;
+  width: min(50vh, 320px);
+  height: min(50vh, 320px);
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  border-radius: 50%;
+  animation: spinReverse 15s linear infinite;
+  transform: rotateX(75deg);
+  box-shadow: 0 0 20px rgba(0,212,255,0.1);
+}
+.globe-orb::after {
+  content: '';
+  position: absolute;
+  width: min(30vh, 200px);
+  height: min(30vh, 200px);
+  border: 2px dotted rgba(59, 130, 246, 0.5);
+  border-radius: 50%;
+  animation: spinOrb 10s linear infinite;
+}
+.globe-text {
+  position: absolute;
+  text-align: center;
+  z-index: 10;
+  animation: popupText 2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+.globe-text h1 {
+  font-size: min(3rem, 5vw);
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: #fff;
+  text-shadow: 0 0 30px var(--accent-cyan), 0 0 10px var(--accent-cyan);
+}
+.globe-text p {
+  font-size: 1rem;
+  letter-spacing: 4px;
+  color: var(--accent-cyan);
+  font-weight: 600;
+}
+.hologram-girl {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.5s;
+  z-index: 20;
+  filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.6));
+}
+.hologram-girl.active {
+  opacity: 1;
+}
+.globe-overlay.hidden {
+  opacity: 0;
+}
+
+/* WAKE POPUP */
+.wake-popup {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 9999;
+  animation: popupText 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+.wake-ring {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,212,255,0.8), rgba(0,212,255,0.2));
+  box-shadow: 0 0 30px var(--accent-cyan);
+  animation: pulse 1s infinite alternate;
+}
+.wake-text {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 10px var(--accent-cyan);
+  letter-spacing: 2px;
+}
+"@
+
+$content = $content -replace '(?s)\.center-core \{.*?(?=\.live-feed \{)', ($replacement + "`n")
+Set-Content F:\babe_babe\frontend\src\styles.css $content
 ---
 
 ## Experiment 1: Initialize a Repository, Stage, and Commit
