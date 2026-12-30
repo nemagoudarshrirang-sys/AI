@@ -276,3 +276,40 @@ SAMPLE OUTPUT
 Enter department (CSE, ISE, ECE, MECH): cse
 Selected Department: CSE
 Java Lab Programs — Simple Practice Guide
+..........................
+
+
+
+
+......
+package suff;
+
+import java.util.Scanner;
+
+public class WrapperDemo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter marks for subject 1: ");
+        String s1 = sc.nextLine();
+
+        System.out.print("Enter marks for subject 2: ");
+        String s2 = sc.nextLine();
+
+        System.out.print("Enter marks for subject 3: ");
+        String s3 = sc.nextLine();
+
+        Integer m1 = Integer.valueOf(s1);
+        Integer m2 = Integer.valueOf(s2);
+        Integer m3 = Integer.valueOf(s3);
+
+        int total = m1 + m2 + m3;
+        double average = total / 3.0;
+
+        System.out.println("\n-- Result --");
+        System.out.println("Total marks: " + total);
+        System.out.println("Average: " + average);
+
+        sc.close();
+    }
+}
