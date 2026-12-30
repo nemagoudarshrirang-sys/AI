@@ -1,0 +1,629 @@
+# Java Lab Programs (Experiments 1 to 9)
+
+---
+
+# Experiment 1: Add Two Matrices of Order N x N
+
+## Program (`Lab1.java`)
+
+```java
+import java.util.Scanner;
+
+class Lab1 {
+
+    public static void main(String args[]) {
+
+        int i, j;
+        Scanner in = new Scanner(System.in);
+
+        System.out.println("Enter an integer (order N):");
+        int n = in.nextInt();
+
+        int mat1[][] = new int[n][n];
+        int mat2[][] = new int[n][n];
+        int res[][] = new int[n][n];
+
+
+        System.out.println("Enter the elements of matrix 1:");
+        for (i = 0; i < n; i++) {
+            for (j = 0; j < n; j++) {
+                mat1[i][j] = in.nextInt();
+            }
+        }
+
+
+        System.out.println("Enter the elements of matrix 2:");
+        for (i = 0; i < n; i++) {
+            for (j = 0; j < n; j++) {
+                mat2[i][j] = in.nextInt();
+            }
+        }
+
+
+        for (i = 0; i < n; i++) {
+            for (j = 0; j < n; j++) {
+                res[i][j] = mat1[i][j] + mat2[i][j];
+            }
+        }
+
+
+        System.out.println("Sum of matrices:");
+        for (i = 0; i < n; i++) {
+            for (j = 0; j < n; j++) {
+                System.out.print(res[i][j] + "\t");
+            }
+            System.out.println();
+        }
+
+        in.close();
+    }
+}
+```
+
+## Output
+
+```text
+Enter an integer (order N):
+2
+
+Enter the elements of matrix 1:
+1 2
+3 4
+
+Enter the elements of matrix 2:
+5 6
+7 8
+
+Sum of matrices:
+6	8
+10	12
+```
+
+---
+
+# Experiment 2: Implementation of Stack Using Array
+
+## Program (`Lab2.java`)
+
+```java
+import java.util.Scanner;
+
+class Stack {
+
+    private int top;
+    private int items[];
+
+    Stack(int size) {
+        top = -1;
+        items = new int[size];
+    }
+
+    void pushItem(int data) {
+        if (top == items.length - 1) {
+            System.out.println("Stack is full, item is not pushed");
+        } else {
+            items[++top] = data;
+            System.out.println("Pushed item: " + items[top]);
+        }
+    }
+
+    int popItem() {
+        if (top < 0) {
+            System.out.println("Stack is underflow");
+            return 0;
+        } else {
+            System.out.println("Popped item: " + items[top]);
+            return items[top--];
+        }
+    }
+
+    void display() {
+        if (top < 0) {
+            System.out.println("Stack is underflow");
+        } else {
+            System.out.println("The contents of stack:");
+            for (int i = top; i >= 0; i--) {
+                System.out.println(items[i]);
+            }
+        }
+    }
+}
+
+public class Lab2 {
+
+    public static void main(String[] args) {
+
+        Scanner in = new Scanner(System.in);
+
+        System.out.println("Enter the size of stack:");
+        int size = in.nextInt();
+
+        Stack stk = new Stack(size);
+        boolean yes = true;
+        int choice;
+
+        do {
+            System.out.println("1. PUSH  2. POP  3. DISPLAY  4. EXIT");
+            System.out.println("Enter choice:");
+            choice = in.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.println("Enter an item to push:");
+                    stk.pushItem(in.nextInt());
+                    break;
+
+                case 2:
+                    stk.popItem();
+                    break;
+
+                case 3:
+                    stk.display();
+                    break;
+
+                case 4:
+                    yes = false;
+                    break;
+
+                default:
+                    System.out.println("Invalid choice");
+            }
+        } while (yes == true);
+
+        in.close();
+    }
+}
+```
+
+## Output
+
+```text
+Enter the size of stack:
+2
+
+1. PUSH  2. POP  3. DISPLAY  4. EXIT
+Enter choice:
+1
+Enter an item to push:
+10
+Pushed item: 10
+
+1. PUSH  2. POP  3. DISPLAY  4. EXIT
+Enter choice:
+1
+Enter an item to push:
+20
+Pushed item: 20
+
+1. PUSH  2. POP  3. DISPLAY  4. EXIT
+Enter choice:
+3
+The contents of stack:
+20
+10
+
+1. PUSH  2. POP  3. DISPLAY  4. EXIT
+Enter choice:
+2
+Popped item: 20
+
+1. PUSH  2. POP  3. DISPLAY  4. EXIT
+Enter choice:
+4
+```
+
+---
+
+# Experiment 3: Student Class and Display of N Students
+
+## Program (`StudentDetails.java`)
+
+```java
+import java.util.Scanner;
+
+class Student {
+
+    String USN;
+    String Name;
+    String Branch;
+    String Phone;
+
+    Student(String USN, String Name, String Branch, String Phone) {
+        this.USN = USN;
+        this.Name = Name;
+        this.Branch = Branch;
+        this.Phone = Phone;
+    }
+
+    void display() {
+        System.out.printf("%-15s %-15s %-10s %-15s%n", USN, Name, Branch, Phone);
+    }
+}
+
+public class StudentDetails {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of students: ");
+        int N = sc.nextInt();
+        sc.nextLine();
+
+        Student[] students = new Student[N];
+
+        for (int i = 0; i < N; i++) {
+            System.out.println("\nEnter details of student " + (i + 1) + ":");
+            System.out.print("USN: ");
+            String usn = sc.nextLine();
+            System.out.print("Name: ");
+            String name = sc.nextLine();
+            System.out.print("Branch: ");
+            String branch = sc.nextLine();
+            System.out.print("Phone: ");
+            String phone = sc.nextLine();
+
+            students[i] = new Student(usn, name, branch, phone);
+        }
+
+        System.out.println("\n--------------- STUDENT DETAILS ---------------");
+        System.out.printf("%-15s %-15s %-10s %-15s%n", "USN", "Name", "Branch", "Phone");
+        System.out.println("-----------------------------------------------");
+
+        for (int i = 0; i < N; i++) {
+            students[i].display();
+        }
+
+        sc.close();
+    }
+}
+```
+
+## Output
+
+```text
+Enter number of students: 2
+
+Enter details of student 1:
+USN: 2HN25CS106
+Name: Srushti
+Branch: CSE
+Phone: 9634015409
+
+Enter details of student 2:
+USN: 2HN25CS108
+Name: Sufiya
+Branch: CSE
+Phone: 6789054433
+
+--------------- STUDENT DETAILS ---------------
+USN             Name            Branch     Phone
+-----------------------------------------------
+2HN25CS106      Srushti         CSE        9634015409
+2HN25CS108      Sufiya          CSE        6789054433
+```
+
+---
+
+# Experiment 4: Polymorphism Using Shape Classes
+
+## Program (`ShapeDemo.java`)
+
+```java
+class Shape {
+
+    void draw() {
+        System.out.println("Drawing a shape");
+    }
+
+    void erase() {
+        System.out.println("Erasing a shape");
+    }
+}
+
+class Circle extends Shape {
+
+    void draw() {
+        System.out.println("Drawing a Circle");
+    }
+
+    void erase() {
+        System.out.println("Erasing a Circle");
+    }
+}
+
+class Triangle extends Shape {
+
+    void draw() {
+        System.out.println("Drawing a Triangle");
+    }
+
+    void erase() {
+        System.out.println("Erasing a Triangle");
+    }
+}
+
+class Square extends Shape {
+
+    void draw() {
+        System.out.println("Drawing a Square");
+    }
+
+    void erase() {
+        System.out.println("Erasing a Square");
+    }
+}
+
+public class ShapeDemo {
+
+    public static void main(String[] args) {
+
+        Shape s;
+
+        s = new Circle();
+        s.draw();
+        s.erase();
+
+        s = new Triangle();
+        s.draw();
+        s.erase();
+
+        s = new Square();
+        s.draw();
+        s.erase();
+    }
+}
+```
+
+## Output
+
+```text
+Drawing a Circle
+Erasing a Circle
+Drawing a Triangle
+Erasing a Triangle
+Drawing a Square
+Erasing a Square
+```
+
+---
+
+# Experiment 5: Interface Resizable and Rectangle Class
+
+## Program (`Lab5.java`)
+
+```java
+interface Resizable {
+
+    void resizeWidth(int width);
+    void resizeHeight(int height);
+}
+
+class Rectangle implements Resizable {
+
+    int width;
+    int height;
+
+    Rectangle(int width, int height) {
+        this.width = width;
+        this.height = height;
+    }
+
+    public void resizeWidth(int width) {
+        this.width = width;
+    }
+
+    public void resizeHeight(int height) {
+        this.height = height;
+    }
+
+    void display() {
+        System.out.println("Width: " + width);
+        System.out.println("Height: " + height);
+    }
+}
+
+public class Lab5 {
+
+    public static void main(String[] args) {
+
+        Rectangle r = new Rectangle(5, 10);
+
+        System.out.println("Original Rectangle:");
+        r.display();
+
+        r.resizeWidth(8);
+        r.resizeHeight(12);
+
+        System.out.println("\nAfter Resizing:");
+        r.display();
+    }
+}
+```
+
+## Output
+
+```text
+Original Rectangle:
+Width: 5
+Height: 10
+
+After Resizing:
+Width: 8
+Height: 12
+```
+
+---
+
+# Experiment 6: Creating and Using a User-Defined Package
+
+## Program
+
+### File 1 (`MyPackageClass.java` inside package `mypack`)
+
+```java
+package mypack;
+
+public class MyPackageClass {
+
+    public void display() {
+        System.out.println("This is class from the mypack package");
+    }
+}
+```
+
+### File 2 (`Lab6.java` in default package)
+
+```java
+import mypack.MyPackageClass;
+
+public class Lab6 {
+
+    public static void main(String[] args) {
+
+        MyPackageClass obj = new MyPackageClass();
+        obj.display();
+    }
+}
+```
+
+## Output
+
+```text
+This is class from the mypack package
+```
+
+---
+
+# Experiment 7: Exception Handling for Division by Zero
+
+## Program (`Lab7.java`)
+
+```java
+public class Lab7 {
+
+    public static void main(String[] args) {
+
+        try {
+            int numerator = 10;
+            int denominator = 0;
+            divideNumber(numerator, denominator);
+        } catch (ArithmeticException e) {
+            System.out.println("Exception caught: " + e.getMessage());
+        } finally {
+            System.out.println("Finally block executed.");
+        }
+    }
+
+    private static void divideNumber(int numerator, int denominator) throws ArithmeticException {
+
+        if (denominator == 0) {
+            throw new ArithmeticException("Error: Division by zero is not allowed");
+        }
+
+        int result = numerator / denominator;
+        System.out.println("Result of division: " + result);
+    }
+}
+```
+
+## Output
+
+```text
+Exception caught: Error: Division by zero is not allowed
+Finally block executed.
+```
+
+---
+
+# Experiment 8: Multithreading Using Thread Class
+
+## Program (`Lab8.java`)
+
+```java
+class MyThread extends Thread {
+
+    MyThread(String name) {
+        super(name);
+        start();
+    }
+
+    public void run() {
+        for (int i = 1; i <= 4; i++) {
+            System.out.println(getName() + ": count " + i);
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+
+public class Lab8 {
+
+    public static void main(String[] args) {
+
+        new MyThread("Child Thread");
+
+        for (int i = 1; i <= 4; i++) {
+            System.out.println(Thread.currentThread().getName() + ": main count " + i);
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+```
+
+## Output
+
+```text
+main: main count 1
+Child Thread: count 1
+main: main count 2
+Child Thread: count 2
+main: main count 3
+Child Thread: count 3
+main: main count 4
+Child Thread: count 4
+```
+
+---
+
+# Experiment 9: Enumeration (Department) Using valueOf()
+
+## Program (`Lab9.java`)
+
+```java
+import java.util.Scanner;
+
+enum Department {
+    CSE, ISE, ECE, MECH
+}
+
+public class Lab9 {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter department (CSE, ISE, ECE, MECH): ");
+        String input = sc.next().toUpperCase();
+
+        Department dept = Department.valueOf(input);
+        System.out.println("Selected Department: " + dept);
+
+        sc.close();
+    }
+}
+```
+
+## Output
+
+```text
+Enter department (CSE, ISE, ECE, MECH): cse
+Selected Department: CSE
+```
